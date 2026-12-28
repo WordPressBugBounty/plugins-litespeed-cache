@@ -148,6 +148,13 @@ class WP_Object_Cache {
 	private $multisite;
 
 	/**
+	 * Whether shared values are serialized with igbinary.
+	 *
+	 * @var bool
+	 */
+	private $_igbinary;
+
+	/**
 	 * Init.
 	 *
 	 * Initializes the object cache with LiteSpeed settings.
@@ -161,6 +168,11 @@ class WP_Object_Cache {
 		$this->multisite   = is_multisite();
 		$this->blog_prefix = $this->multisite ? get_current_blog_id() . ':' : '';
 
+		// igbinary before 3.1.6 can incorrectly merge distinct arrays or objects during serialization.
+		$this->_igbinary = defined( 'LSOC_IGBINARY' ) && true === LSOC_IGBINARY
+			&& function_exists( 'igbinary_serialize' ) && function_exists( 'igbinary_unserialize' )
+			&& version_compare( phpversion( 'igbinary' ), '3.1.6', '>=' );
+
 		/**
 		 * Fix multiple instance using same oc issue
 		 *
@@ -169,7 +181,7 @@ class WP_Object_Cache {
 		if ( ! defined( 'LSOC_PREFIX' ) ) {
 			global $table_prefix;
 			$identity = ( defined( 'WP_CACHE_KEY_SALT' ) ? WP_CACHE_KEY_SALT : '' ) . "\0" . ( defined( 'DB_NAME' ) ? DB_NAME : ABSPATH ) . "\0" . (string) $table_prefix;
-			define( 'LSOC_PREFIX', hash( 'sha256', $identity ) );
+			define( 'LSOC_PREFIX', substr( hash( 'sha256', $identity ), 0, 16 ) );
 		}
 	}
 
@@ -287,7 +299,7 @@ class WP_Object_Cache {
 		$prefix = $this->_object_cache->is_global( $group ) ? '' : $this->blog_prefix;
 
 		// Hash length-prefixed fields to avoid ambiguous names and Memcached's 250-byte key limit.
-		return LSOC_PREFIX . ':' . hash( 'sha256', strlen( $prefix ) . ':' . $prefix . strlen( $group ) . ':' . $group . ':' . $key );
+		return LSOC_PREFIX . ':' . substr( hash( 'sha256', strlen( $prefix ) . ':' . $prefix . strlen( $group ) . ':' . $group . ':' . $key ), 0, 32 );
 	}
 
 	/**
@@ -434,6 +446,10 @@ class WP_Object_Cache {
 		$keep  = \LiteSpeed\Object_Cache::KEEP_TTL === $expire;
 		$track = $persistent && ! $this->_object_cache->reads_ttl();
 		$exp   = 0;
+		// A copy that kept its 404 is a refused refill, not the shared value.
+		if ( $backend && $keep && isset( $this->_cache_404[ $id ] ) ) {
+			return false;
+		}
 		if ( $track && ! $keep ) {
 			$exp = $expire > 0 ? time() + $expire : 0;
 		} elseif ( $track ) {
@@ -454,22 +470,28 @@ class WP_Object_Cache {
 			$data = clone $data;
 		}
 		// Only a persistent group is serialized: a request-only value may hold what cannot be (a Closure).
-		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Preserve the existing drop-in payload format; old readers ignore the extra field.
-		$payload = $persistent ? serialize( $exp ? [ 'data' => $data, 'exp' => $exp ] : [ 'data' => $data ] ) : null;
+		$payload = null;
+		if ( $persistent ) {
+			$envelope = $exp ? [ 'data' => $data, 'exp' => $exp ] : [ 'data' => $data ];
+			// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Keep the PHP envelope readable by existing installations.
+			$payload = $this->_igbinary ? igbinary_serialize( $envelope ) : serialize( $envelope );
+		}
 		if ( $backend && ! $this->_object_cache->$method( $id, $payload, $expire ) ) {
 			// A refused refill may be an oversized value or a competing add. Never overwrite an existing runtime value.
 			if ( 'add' === $method && array_key_exists( $id, $this->_cache_404 ) && ! array_key_exists( $id, $this->_cache ) ) {
 				if ( ! $this->_object_cache->can_read( $group ) ) {
 					$this->_cache[ $id ] = $data;
 				} else {
-					// Bypass the earlier miss to retain any concurrent winner; only a confirmed miss permits local refill.
+					// Clear the previous miss so a read error cannot be mistaken for a new miss.
+					unset( $this->_cache_404[ $id ] );
 					$this->get( $key, $group, true, $found );
-					if ( ! $found && $this->_object_cache->last_get_missed() ) {
+					if ( ! $found && isset( $this->_cache_404[ $id ] ) ) {
 						$this->_cache[ $id ] = $data;
 					}
 				}
+			} elseif ( ! array_key_exists( $id, $this->_cache ) ) {
+				unset( $this->_cache_404[ $id ] );
 			}
-			unset( $this->_cache_404[ $id ] );
 			return false;
 		}
 
@@ -534,9 +556,10 @@ class WP_Object_Cache {
 	 * @param bool       $force Optional. Force a backend lookup, including cached misses, for persistent groups.
 	 * @param bool       $found Optional. Whether the key was found in the cache (passed by reference).
 	 *                          Disambiguates a return of false, a storable value. Default null.
+	 * @param array      $batch Optional. Backend payloads already read by get_multiple(), by cache ID.
 	 * @return mixed|false The cache contents on success, false on failure to retrieve contents.
 	 */
-	public function get( $key, $group = 'default', $force = false, &$found = null ) {
+	public function get( $key, $group = 'default', $force = false, &$found = null, $batch = [] ) {
 		if ( ! $this->is_valid_key( $key ) ) {
 			return false;
 		}
@@ -568,10 +591,12 @@ class WP_Object_Cache {
 			if ( null === $readable ) {
 				$readable = $this->_backend_readable( $group );
 			}
-			$v = $this->_object_cache->get( $id, $group );
+			$v = $batch[ $id ] ?? $this->_object_cache->get( $id, $group );
 
-			if ( false !== $v ) {
-				$v = maybe_unserialize( $v );
+			if ( is_string( $v ) ) {
+				// igbinary starts with three NUL bytes. Serialized PHP arrays start with "a:".
+				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Match the warning suppression in maybe_unserialize().
+				$v = $this->_igbinary && 0 === strncmp( $v, "\x00\x00\x00", 3 ) ? @igbinary_unserialize( $v ) : maybe_unserialize( $v );
 			}
 
 			// To be compatible with false val.
@@ -644,9 +669,23 @@ class WP_Object_Cache {
 	 */
 	public function get_multiple( $keys, $group = 'default', $force = false ) {
 		$values = [];
+		$batch  = [];
+
+		if ( ! $force && ! $this->_object_cache->is_non_persistent( empty( $group ) ? 'default' : $group ) ) {
+			$ids = [];
+			foreach ( $keys as $key ) {
+				if ( is_int( $key ) || is_string( $key ) ) {
+					$ids[ $this->_key( $key, $group ) ] = 1;
+				}
+			}
+			$ids = array_keys( array_diff_key( $ids, $this->_cache, $this->_cache_404 ) );
+			if ( count( $ids ) > 1 ) {
+				$batch = $this->_object_cache->get_multi( $ids, $group );
+			}
+		}
 
 		foreach ( $keys as $key ) {
-			$values[ $key ] = $this->get( $key, $group, $force );
+			$values[ $key ] = $this->get( $key, $group, $force, $found, $batch );
 		}
 
 		return $values;
@@ -676,7 +715,7 @@ class WP_Object_Cache {
 		$id = $this->_key( $key, $group );
 
 		if ( array_key_exists( $id, $this->_cache ) ) {
-			unset( $this->_cache[ $id ], $this->_cache_exp[ $id ] );
+			unset( $this->_cache[ $id ], $this->_cache_exp[ $id ], $this->_cache_404[ $id ] );
 		}
 
 		if ( $this->_object_cache->is_non_persistent( $group ) ) {

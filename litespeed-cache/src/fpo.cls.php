@@ -41,6 +41,13 @@ class FPO extends Cloud_Queue_Svc {
 	private static $_vary_cookies = [];
 
 	/**
+	 * Published posts being saved: post id => URL before the save (url_before()).
+	 *
+	 * @var array
+	 */
+	private static $_old_urls = [];
+
+	/**
 	 * The nonce actions this render turned into ESI blocks.
 	 *
 	 * @var array
@@ -146,6 +153,11 @@ class FPO extends Cloud_Queue_Svc {
 		foreach ( [ self::O_CDN, self::O_CDN_MAPPING, self::O_CDN_ORI, self::O_CDN_ORI_DIR, self::O_CDN_EXC, self::O_CDN_ATTR ] as $id ) {
 			add_action( 'update_option_' . Conf::name( $id ), [ __CLASS__, 'cdn_changed' ], 10, 2 );
 		}
+		add_action( 'update_option_permalink_structure', [ __CLASS__, 'permalinks_changed' ], 10, 2 );
+		// Trashing renames the slug before `pre_post_update`.
+		add_action( 'wp_trash_post', [ __CLASS__, 'url_before' ] );
+		add_action( 'pre_post_update', [ __CLASS__, 'url_before' ] );
+		add_action( 'wp_after_insert_post', [ __CLASS__, 'url_changed' ] );
 
 		// What serve() needs of a request, only while FPO is on.
 		if ( Conf::cls()->conf( self::O_FPO ) && ! ( defined( 'LITESPEED_DISABLE_ALL' ) && LITESPEED_DISABLE_ALL ) ) {
@@ -323,6 +335,19 @@ class FPO extends Cloud_Queue_Svc {
 	}
 
 	/**
+	 * Whether WP Cron is not running the FPO queue: its event is overdue by more than one run.
+	 *
+	 * `DISABLE_WP_CRON` alone says nothing: a server cron may run WP Cron instead.
+	 *
+	 * @since 7.9.6
+	 * @return bool
+	 */
+	public static function cron_stalled() {
+		$next = wp_next_scheduled( 'litespeed_task_fpo' );
+		return $next && $next < time() - 15 * MINUTE_IN_SECONDS;
+	}
+
+	/**
 	 * `litespeed_fpo_pause_end` (a one-time cron event): a paused vary's page was cached without FPO; purge it so its next render is checked again.
 	 *
 	 * @since 7.9.5
@@ -364,6 +389,49 @@ class FPO extends Cloud_Queue_Svc {
 		// phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- a stored `1` and a saved `true` are the same setting.
 		if ( $old != $val && ( $is_switch || Conf::cls()->conf( self::O_CDN ) ) ) {
 			FPO_Pages::cls()->all_designs_changed( 'CDN settings changed' );
+		}
+	}
+
+	/**
+	 * Permalink structure saved: every page has a new URL, so every build and queued request is an old URL's.
+	 *
+	 * @since 7.9.6
+	 * @param mixed $old Old value.
+	 * @param mixed $val New value.
+	 * @return void
+	 */
+	public static function permalinks_changed( $old, $val ) {
+		if ( (string) $old !== (string) $val ) {
+			FPO_Pages::cls()->all_designs_changed( 'permalink structure changed' );
+			FPO_Pages::cls()->url_gone();
+		}
+	}
+
+	/**
+	 * Before a published post is saved: keep its URL for url_changed().
+	 *
+	 * @since 7.9.6
+	 * @param int $post_id Post id.
+	 * @return void
+	 */
+	public static function url_before( $post_id ) {
+		if ( 'publish' === get_post_status( $post_id ) && ! isset( self::$_old_urls[ $post_id ] ) ) {
+			self::$_old_urls[ $post_id ] = get_permalink( $post_id );
+		}
+	}
+
+	/**
+	 * After a post is saved, its terms included: with another URL (slug, parent, category, status), the builds of its old URL go.
+	 *
+	 * @since 7.9.6
+	 * @param int $post_id Post id.
+	 * @return void
+	 */
+	public static function url_changed( $post_id ) {
+		$old = self::$_old_urls[ $post_id ] ?? false;
+		unset( self::$_old_urls[ $post_id ] );
+		if ( $old && get_permalink( $post_id ) !== $old ) {
+			FPO_Pages::cls()->url_gone( FPO_Pages::canonical_url( trailingslashit( $old ) ) );
 		}
 	}
 
@@ -647,7 +715,15 @@ class FPO extends Cloud_Queue_Svc {
 			'is_nextgen' => $this->cls( 'Media' )->webp_support( true ),
 			'optm_ori'   => $this->conf( self::O_IMG_OPTM_ORI ) ? 1 : 0,
 			'homepg'     => $this->_free_item( $v ) ? 1 : 0,
+			'fetch_once' => 1,
 		];
+
+		// Why this build is asked for (an FPO_Pages::CAUSES value) and what changed, as the FPO page lists it: QUIC.cloud logs it beside its own reason.
+		foreach ( [ 'why', 'why_detail' ] as $key ) {
+			if ( ! empty( $v[ $key ] ) ) {
+				$data[ $key ] = (string) $v[ $key ];
+			}
+		}
 
 		// The image sizes, so the service can build an `<img>` srcset from files WordPress already made.
 		if ( '' !== $data['is_nextgen'] && $this->_img_sizes() ) {
@@ -1546,8 +1622,12 @@ class FPO extends Cloud_Queue_Svc {
 				$is_qc_fetch = false;
 			} elseif ( isset( $_SERVER['HTTP_X_QC_FPO_SIG'] ) ) {
 				$is_qc_fetch = Cloud::cls()->verify_fpo_fetch();
+				self::debug( $is_qc_fetch ? '🔒 QC fetch: signed' : 'QC fetch signature refused: treated as a visitor' );
+			} elseif ( self::_is_qcbot() ) {
+				$is_qc_fetch = ! $conf->conf( self::O_CDN_QUIC );
+				self::debug( $is_qc_fetch ? 'QC fetch: qcbot UA without signature (QUIC.cloud CDN off)' : 'qcbot UA without signature, QUIC.cloud CDN on: treated as a visitor' );
 			} else {
-				$is_qc_fetch = self::_is_qcbot() && ! $conf->conf( self::O_CDN_QUIC );
+				$is_qc_fetch = false;
 			}
 		}
 		return $is_qc_fetch;
@@ -1941,7 +2021,7 @@ class FPO extends Cloud_Queue_Svc {
 	 * @since 7.9.5
 	 * @return array List of `[ 'n' => name, 'w' => width, 'h' => height, 'c' => crop ]`.
 	 */
-	private function _img_sizes() {
+	public function _img_sizes() {
 		static $sizes = null;
 		if ( null !== $sizes ) {
 			return $sizes;

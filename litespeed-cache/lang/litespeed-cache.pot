@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: LiteSpeed Cache 7.9.5\n"
+"Project-Id-Version: LiteSpeed Cache 7.9.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/litespeed-cache\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T21:02:14+00:00\n"
+"POT-Creation-Date: 2026-12-28T14:31:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: litespeed-cache\n"
@@ -64,23 +64,23 @@ msgstr ""
 msgid "%d minute"
 msgstr ""
 
-#: cli/purge.cls.php:75
+#: cli/purge.cls.php:79
 msgid "Purge all sent to the web server."
 msgstr ""
 
-#: cli/purge.cls.php:104
+#: cli/purge.cls.php:135
 msgid "Cleared all FPO data."
 msgstr ""
 
-#: cli/purge.cls.php:153
+#: cli/purge.cls.php:184
 msgid "Blog purge sent to the web server."
 msgstr ""
 
-#: cli/purge.cls.php:210
+#: cli/purge.cls.php:241
 msgid "Purged the URL!"
 msgstr ""
 
-#: cli/purge.cls.php:259
+#: cli/purge.cls.php:290
 msgid "Purge sent to the web server."
 msgstr ""
 
@@ -221,7 +221,7 @@ msgstr ""
 #: src/admin-display.cls.php:1176
 #: src/admin-display.cls.php:1277
 #: src/doc.cls.php:41
-#: src/fpo.cls.php:390
+#: src/fpo.cls.php:458
 #: tpl/cache/settings-cache.tpl.php:28
 #: tpl/cache/settings_inc.cache_mobile.tpl.php:92
 #: tpl/cdn/other.tpl.php:45
@@ -230,10 +230,10 @@ msgstr ""
 #: tpl/dash/dashboard.tpl.php:470
 #: tpl/dash/dashboard.tpl.php:592
 #: tpl/dash/dashboard.tpl.php:621
-#: tpl/fpo/summary.tpl.php:195
 #: tpl/fpo/summary.tpl.php:199
+#: tpl/fpo/summary.tpl.php:203
 #: tpl/page_optm/settings_css.tpl.php:224
-#: tpl/page_optm/settings_media.tpl.php:176
+#: tpl/page_optm/settings_media.tpl.php:169
 #: tpl/toolbox/settings-debug.tpl.php:80
 msgid "ON"
 msgstr ""
@@ -248,12 +248,12 @@ msgstr ""
 #: tpl/dash/dashboard.tpl.php:472
 #: tpl/dash/dashboard.tpl.php:594
 #: tpl/dash/dashboard.tpl.php:623
-#: tpl/fpo/summary.tpl.php:195
 #: tpl/fpo/summary.tpl.php:199
+#: tpl/fpo/summary.tpl.php:203
 #: tpl/img_optm/settings.media_webp.tpl.php:22
 #: tpl/page_optm/settings_css.tpl.php:93
 #: tpl/page_optm/settings_js.tpl.php:77
-#: tpl/page_optm/settings_media.tpl.php:180
+#: tpl/page_optm/settings_media.tpl.php:173
 #: tpl/toolbox/settings-debug.tpl.php:80
 msgid "OFF"
 msgstr ""
@@ -359,7 +359,7 @@ msgstr ""
 #: tpl/page_optm/settings_css.tpl.php:87
 #: tpl/page_optm/settings_css.tpl.php:227
 #: tpl/page_optm/settings_html.tpl.php:131
-#: tpl/page_optm/settings_media.tpl.php:258
+#: tpl/page_optm/settings_media.tpl.php:251
 #: tpl/page_optm/settings_media_exc.tpl.php:36
 #: tpl/page_optm/settings_tuning.tpl.php:48
 #: tpl/page_optm/settings_tuning.tpl.php:70
@@ -482,63 +482,68 @@ msgstr ""
 msgid "Failed to validate %s activation data."
 msgstr ""
 
-#: src/cloud-auth-callback.trait.php:577
+#: src/cloud-auth-callback.trait.php:580
 msgid "Congratulations, %s successfully set this domain up for the anonymous online services."
 msgstr ""
 
-#: src/cloud-auth-callback.trait.php:579
+#: src/cloud-auth-callback.trait.php:582
 msgid "Congratulations, %s successfully set this domain up for the online services."
 msgstr ""
 
-#: src/cloud-auth-callback.trait.php:584
-#: src/cloud-auth-callback.trait.php:628
+#: src/cloud-auth-callback.trait.php:587
+#: src/cloud-auth-callback.trait.php:631
 #: src/cloud-misc.trait.php:57
 msgid "Congratulations, %s successfully set this domain up for the online services with CDN service."
 msgstr ""
 
-#: src/cloud-auth-callback.trait.php:665
+#: src/cloud-auth-callback.trait.php:668
 msgid "Site not recognized. QUIC.cloud deactivated automatically. Please reactivate your QUIC.cloud account."
 msgstr ""
 
-#: src/cloud-auth-callback.trait.php:666
+#: src/cloud-auth-callback.trait.php:669
 msgid "Click here to proceed."
 msgstr ""
 
-#: src/cloud-auth.trait.php:57
-#: src/cloud-auth.trait.php:142
+#: src/cloud-auth.trait.php:55
+#: src/cloud-auth.trait.php:147
+msgid "The request to QUIC.cloud was not sent. Please try again later."
+msgstr ""
+
+#: src/cloud-auth.trait.php:64
+#: src/cloud-auth.trait.php:155
 msgid "QUIC.cloud's access to your WP REST API seems to be blocked."
 msgstr ""
 
-#: src/cloud-auth.trait.php:67
-#: src/cloud-auth.trait.php:151
+#: src/cloud-auth.trait.php:74
+#: src/cloud-auth.trait.php:164
 msgid "Failed to get echo data from WPAPI"
 msgstr ""
 
-#: src/cloud-auth.trait.php:130
-#: src/cloud-auth.trait.php:186
+#: src/cloud-auth.trait.php:137
+#: src/cloud-auth.trait.php:199
 msgid "You need to set the %1$s first. Please use the command %2$s to set."
 msgstr ""
 
-#: src/cloud-auth.trait.php:131
-#: src/cloud-auth.trait.php:187
+#: src/cloud-auth.trait.php:138
+#: src/cloud-auth.trait.php:200
 #: src/lang.cls.php:110
 msgid "Server IP"
 msgstr ""
 
-#: src/cloud-auth.trait.php:178
-#: src/cloud-auth.trait.php:224
-#: src/cloud-auth.trait.php:251
-#: src/cloud-auth.trait.php:270
-#: src/cloud-auth.trait.php:291
-#: src/cloud-auth.trait.php:308
+#: src/cloud-auth.trait.php:191
+#: src/cloud-auth.trait.php:237
+#: src/cloud-auth.trait.php:264
+#: src/cloud-auth.trait.php:283
+#: src/cloud-auth.trait.php:304
+#: src/cloud-auth.trait.php:321
 msgid "You need to activate QC first."
 msgstr ""
 
-#: src/cloud-auth.trait.php:196
+#: src/cloud-auth.trait.php:209
 msgid "Cert or key file does not exist."
 msgstr ""
 
-#: src/cloud-auth.trait.php:348
+#: src/cloud-auth.trait.php:362
 msgid "Reset %s activation successfully."
 msgstr ""
 
@@ -650,7 +655,7 @@ msgid "Saving option failed. IPv4 only for %s."
 msgstr ""
 
 #: src/conf.cls.php:766
-#: src/router.cls.php:714
+#: src/router.cls.php:716
 msgid "This action requires network administrator permission."
 msgstr ""
 
@@ -682,11 +687,11 @@ msgstr ""
 msgid "Changed setting successfully."
 msgstr ""
 
-#: src/core.cls.php:370
+#: src/core.cls.php:400
 msgid "Notified LiteSpeed Web Server to purge everything."
 msgstr ""
 
-#: src/core.cls.php:375
+#: src/core.cls.php:405
 msgid "Notified LiteSpeed Web Server to purge the list."
 msgstr ""
 
@@ -735,7 +740,7 @@ msgid "Failed %s time(s), still retrying"
 msgstr ""
 
 #. translators: %s: time string
-#: src/data.cls.php:264
+#: src/data.cls.php:270
 msgid "A database upgrade started %s has not completed yet. If it does not finish, it will be retried automatically within an hour of that start."
 msgstr ""
 
@@ -837,7 +842,7 @@ msgstr ""
 #: tpl/general/online.tpl.php:114
 #: tpl/img_optm/summary.tpl.php:59
 #: tpl/inc/check_cache_disabled.php:46
-#: tpl/page_optm/settings_media.tpl.php:301
+#: tpl/page_optm/settings_media.tpl.php:294
 msgid "Learn More"
 msgstr ""
 
@@ -1021,17 +1026,17 @@ msgid "Failed to write to %s."
 msgstr ""
 
 #. translators: %d: number of page versions
-#: src/fpo-pages.cls.php:569
+#: src/fpo-pages.cls.php:597
 msgid "This change affects every FPO page: %d page version will be rebuilt on its next visit, each with a new QUIC.cloud request."
 msgid_plural "This change affects every FPO page: %d page versions will be rebuilt on their next visit, each with a new QUIC.cloud request."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/fpo-pages.cls.php:900
+#: src/fpo-pages.cls.php:921
 msgid "The FPO queue could not be saved."
 msgstr ""
 
-#: src/fpo.cls.php:303
+#: src/fpo.cls.php:315
 #: src/gui.cls.php:693
 #: src/gui.cls.php:703
 #: src/gui.cls.php:713
@@ -1056,7 +1061,7 @@ msgstr ""
 #: src/gui.cls.php:1014
 #: src/gui.cls.php:1026
 #: src/gui.cls.php:1038
-#: tpl/page_optm/settings_media.tpl.php:141
+#: tpl/page_optm/settings_media.tpl.php:134
 #: tpl/toolbox/purge.tpl.php:40
 #: tpl/toolbox/purge.tpl.php:47
 #: tpl/toolbox/purge.tpl.php:55
@@ -1072,11 +1077,11 @@ msgid "Purge All"
 msgstr ""
 
 #. translators: 1: ON, 2: feature name
-#: src/fpo.cls.php:390
+#: src/fpo.cls.php:458
 msgid "This setting is %1$s because %2$s needs it!"
 msgstr ""
 
-#: src/fpo.cls.php:403
+#: src/fpo.cls.php:471
 #: src/lang.cls.php:240
 #: tpl/page_optm/settings_css.tpl.php:140
 #: tpl/page_optm/settings_css.tpl.php:281
@@ -1085,17 +1090,17 @@ msgid "Vary Group"
 msgstr ""
 
 #. translators: %d: number of page versions queued
-#: src/fpo.cls.php:449
+#: src/fpo.cls.php:517
 msgid "%d page version queued for a new FPO build."
 msgid_plural "%d page versions queued for a new FPO build."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/fpo.cls.php:456
+#: src/fpo.cls.php:524
 msgid "Cron tasks ran."
 msgstr ""
 
-#: src/fpo.cls.php:461
+#: src/fpo.cls.php:529
 msgid "FPO or the page cache is off: the FPO queue is not sent."
 msgstr ""
 
@@ -1188,7 +1193,7 @@ msgstr ""
 
 #: src/gui.cls.php:795
 #: src/gui.cls.php:1014
-#: tpl/page_optm/settings_media.tpl.php:141
+#: tpl/page_optm/settings_media.tpl.php:134
 #: tpl/toolbox/purge.tpl.php:100
 msgid "LQIP Cache"
 msgstr ""
@@ -2134,7 +2139,7 @@ msgid "FPO (Full Page Optimization)"
 msgstr ""
 
 #: src/lang.cls.php:290
-#: tpl/fpo/summary.tpl.php:200
+#: tpl/fpo/summary.tpl.php:204
 msgid "FPO Cron"
 msgstr ""
 
@@ -2142,126 +2147,126 @@ msgstr ""
 msgid "FPO URI Excludes"
 msgstr ""
 
-#: src/media.cls.php:317
+#: src/media.cls.php:316
 msgid "Batch rescale completed."
 msgstr ""
 
-#: src/media.cls.php:521
+#: src/media.cls.php:520
 msgid "Could not move the image file."
 msgstr ""
 
-#: src/media.cls.php:537
+#: src/media.cls.php:536
 msgid "LiteSpeed Optimization"
 msgstr ""
 
-#: src/media.cls.php:592
-#: src/media.cls.php:631
-#: src/media.cls.php:660
-#: src/media.cls.php:705
+#: src/media.cls.php:591
+#: src/media.cls.php:630
+#: src/media.cls.php:659
+#: src/media.cls.php:704
 msgid "(optm)"
 msgstr ""
 
-#: src/media.cls.php:593
+#: src/media.cls.php:592
 msgid "Currently using optimized version of file."
 msgstr ""
 
-#: src/media.cls.php:593
-#: src/media.cls.php:664
+#: src/media.cls.php:592
+#: src/media.cls.php:663
 msgid "Click to switch to original (unoptimized) version."
 msgstr ""
 
-#: src/media.cls.php:596
-#: src/media.cls.php:667
+#: src/media.cls.php:595
+#: src/media.cls.php:666
 msgid "(non-optm)"
 msgstr ""
 
-#: src/media.cls.php:597
+#: src/media.cls.php:596
 msgid "Currently using original (unoptimized) version of file."
 msgstr ""
 
-#: src/media.cls.php:597
-#: src/media.cls.php:671
+#: src/media.cls.php:596
+#: src/media.cls.php:670
 msgid "Click to switch to optimized version."
 msgstr ""
 
-#: src/media.cls.php:605
+#: src/media.cls.php:604
 msgid "Original file reduced by %1$s (%2$s)"
 msgstr ""
 
-#: src/media.cls.php:615
+#: src/media.cls.php:614
 msgid "Orig saved %s"
 msgstr ""
 
-#: src/media.cls.php:630
-#: src/media.cls.php:703
+#: src/media.cls.php:629
+#: src/media.cls.php:702
 msgid "Using optimized version of file. "
 msgstr ""
 
-#: src/media.cls.php:630
+#: src/media.cls.php:629
 msgid "No backup of original file exists."
 msgstr ""
 
-#: src/media.cls.php:635
+#: src/media.cls.php:634
 msgid "Congratulation! Your file was already optimized"
 msgstr ""
 
-#: src/media.cls.php:637
+#: src/media.cls.php:636
 msgid "Orig %s"
 msgstr ""
 
-#: src/media.cls.php:638
+#: src/media.cls.php:637
 msgid "(no savings)"
 msgstr ""
 
-#: src/media.cls.php:641
+#: src/media.cls.php:640
 msgid "Orig"
 msgstr ""
 
-#: src/media.cls.php:662
+#: src/media.cls.php:661
 msgid "Currently using optimized version of AVIF file."
 msgstr ""
 
-#: src/media.cls.php:663
+#: src/media.cls.php:662
 msgid "Currently using optimized version of WebP file."
 msgstr ""
 
-#: src/media.cls.php:669
+#: src/media.cls.php:668
 msgid "Currently using original (unoptimized) version of AVIF file."
 msgstr ""
 
-#: src/media.cls.php:670
+#: src/media.cls.php:669
 msgid "Currently using original (unoptimized) version of WebP file."
 msgstr ""
 
-#: src/media.cls.php:679
+#: src/media.cls.php:678
 msgid "AVIF file reduced by %1$s (%2$s)"
 msgstr ""
 
-#: src/media.cls.php:679
+#: src/media.cls.php:678
 msgid "WebP file reduced by %1$s (%2$s)"
 msgstr ""
 
-#: src/media.cls.php:688
+#: src/media.cls.php:687
 msgid "AVIF saved %s"
 msgstr ""
 
-#: src/media.cls.php:688
+#: src/media.cls.php:687
 msgid "WebP saved %s"
 msgstr ""
 
-#: src/media.cls.php:704
+#: src/media.cls.php:703
 msgid "No backup of unoptimized AVIF file exists."
 msgstr ""
 
-#: src/media.cls.php:704
+#: src/media.cls.php:703
 msgid "No backup of unoptimized WebP file exists."
 msgstr ""
 
-#: src/media.cls.php:719
+#: src/media.cls.php:718
 msgid "Restore from backup"
 msgstr ""
 
-#: src/media.cls.php:726
+#: src/media.cls.php:725
 msgid "Optimize"
 msgstr ""
 
@@ -2293,99 +2298,103 @@ msgstr ""
 msgid "LQIP image preview for size %s"
 msgstr ""
 
-#: src/purge.cls.php:311
+#: src/purge.cls.php:312
+msgid "Purged all caches except OPcache."
+msgstr ""
+
+#: src/purge.cls.php:312
 msgid "Purged all caches successfully."
 msgstr ""
 
-#: src/purge.cls.php:311
+#: src/purge.cls.php:312
 msgid "Purged site caches successfully. Shared object cache and OPcache were not purged."
 msgstr ""
 
-#: src/purge.cls.php:351
+#: src/purge.cls.php:352
 msgid "Notified LiteSpeed Web Server to purge all LSCache entries."
 msgstr ""
 
-#: src/purge.cls.php:372
+#: src/purge.cls.php:373
 msgid "Cleaned all Critical CSS files."
 msgstr ""
 
-#: src/purge.cls.php:393
+#: src/purge.cls.php:394
 msgid "Cleaned all Unique CSS files."
 msgstr ""
 
-#: src/purge.cls.php:415
+#: src/purge.cls.php:416
 msgid "Cleaned all FPO files."
 msgstr ""
 
-#: src/purge.cls.php:462
+#: src/purge.cls.php:463
 msgid "Cleaned all LQIP files."
 msgstr ""
 
-#: src/purge.cls.php:496
+#: src/purge.cls.php:497
 msgid "Cleaned all VPI data."
 msgstr ""
 
-#: src/purge.cls.php:517
+#: src/purge.cls.php:518
 msgid "Cleaned all Gravatar files."
 msgstr ""
 
-#: src/purge.cls.php:537
+#: src/purge.cls.php:538
 msgid "Cleaned all localized resource entries."
 msgstr ""
 
-#: src/purge.cls.php:574
+#: src/purge.cls.php:575
 msgid "Notified LiteSpeed Web Server to purge CSS/JS entries."
 msgstr ""
 
-#: src/purge.cls.php:594
+#: src/purge.cls.php:595
 msgid "OPcache is not enabled."
 msgstr ""
 
-#: src/purge.cls.php:613
+#: src/purge.cls.php:614
 msgid "OPcache is restricted by %s setting."
 msgstr ""
 
-#: src/purge.cls.php:626
+#: src/purge.cls.php:627
 msgid "Reset the OPcache failed."
 msgstr ""
 
-#: src/purge.cls.php:640
+#: src/purge.cls.php:641
 msgid "Reset the entire OPcache successfully."
 msgstr ""
 
-#: src/purge.cls.php:696
+#: src/purge.cls.php:697
 msgid "Object cache is not enabled."
 msgstr ""
 
-#: src/purge.cls.php:707
+#: src/purge.cls.php:708
 msgid "Could not purge the object cache."
 msgstr ""
 
-#: src/purge.cls.php:714
+#: src/purge.cls.php:715
 msgid "Purge all object caches successfully."
 msgstr ""
 
-#: src/purge.cls.php:966
+#: src/purge.cls.php:967
 msgid "Notified LiteSpeed Web Server to purge the front page."
 msgstr ""
 
-#: src/purge.cls.php:982
+#: src/purge.cls.php:983
 msgid "Notified LiteSpeed Web Server to purge all pages."
 msgstr ""
 
-#: src/purge.cls.php:1005
+#: src/purge.cls.php:1006
 msgid "Notified LiteSpeed Web Server to purge error pages."
 msgstr ""
 
-#: src/purge.cls.php:1036
+#: src/purge.cls.php:1037
 msgid "Purge category %s"
 msgstr ""
 
-#: src/purge.cls.php:1067
+#: src/purge.cls.php:1068
 msgid "Purge tag %s"
 msgstr ""
 
-#: src/purge.cls.php:1109
+#: src/purge.cls.php:1110
 msgid "Purge url %s"
 msgstr ""
 
@@ -2442,7 +2451,7 @@ msgstr ""
 #: thirdparty/woocommerce.content.tpl.php:24
 #: tpl/cache/settings-advanced.tpl.php:21
 #: tpl/cache/settings_inc.browser.tpl.php:23
-#: tpl/toolbox/beta_test.tpl.php:51
+#: tpl/toolbox/beta_test.tpl.php:52
 #: tpl/toolbox/heartbeat.tpl.php:24
 #: tpl/toolbox/report.tpl.php:46
 msgid "NOTICE:"
@@ -2551,7 +2560,7 @@ msgstr ""
 
 #: tpl/banner/new_version.php:77
 #: tpl/banner/new_version_dev.tpl.php:41
-#: tpl/toolbox/beta_test.tpl.php:97
+#: tpl/toolbox/beta_test.tpl.php:98
 msgid "Upgrade"
 msgstr ""
 
@@ -4121,33 +4130,33 @@ msgid "Go to QUIC.cloud dashboard"
 msgstr ""
 
 #: tpl/dash/dashboard.tpl.php:392
-#: tpl/fpo/summary.tpl.php:217
+#: tpl/fpo/summary.tpl.php:221
 #: tpl/img_optm/summary.tpl.php:54
 #: tpl/page_optm/settings_css.tpl.php:111
 #: tpl/page_optm/settings_css.tpl.php:252
-#: tpl/page_optm/settings_media.tpl.php:194
+#: tpl/page_optm/settings_media.tpl.php:187
 #: tpl/page_optm/settings_vpi.tpl.php:59
 msgid "Current closest Cloud server is %s. Click to redetect."
 msgstr ""
 
 #: tpl/dash/dashboard.tpl.php:393
-#: tpl/fpo/summary.tpl.php:217
+#: tpl/fpo/summary.tpl.php:221
 #: tpl/img_optm/summary.tpl.php:54
 #: tpl/page_optm/settings_css.tpl.php:111
 #: tpl/page_optm/settings_css.tpl.php:252
-#: tpl/page_optm/settings_media.tpl.php:194
+#: tpl/page_optm/settings_media.tpl.php:187
 #: tpl/page_optm/settings_vpi.tpl.php:59
 msgid "Are you sure you want to redetect the closest cloud server for this service?"
 msgstr ""
 
 #: tpl/dash/dashboard.tpl.php:395
-#: tpl/fpo/summary.tpl.php:217
+#: tpl/fpo/summary.tpl.php:221
 #: tpl/general/online.tpl.php:31
 #: tpl/img_optm/summary.tpl.php:54
 #: tpl/img_optm/summary.tpl.php:56
 #: tpl/page_optm/settings_css.tpl.php:111
 #: tpl/page_optm/settings_css.tpl.php:252
-#: tpl/page_optm/settings_media.tpl.php:194
+#: tpl/page_optm/settings_media.tpl.php:187
 #: tpl/page_optm/settings_vpi.tpl.php:59
 msgid "Redetect"
 msgstr ""
@@ -4213,7 +4222,7 @@ msgid "Images Pulled"
 msgstr ""
 
 #: tpl/dash/dashboard.tpl.php:579
-#: tpl/fpo/summary.tpl.php:211
+#: tpl/fpo/summary.tpl.php:215
 #: tpl/img_optm/summary.tpl.php:327
 msgid "Last Request"
 msgstr ""
@@ -4560,7 +4569,7 @@ msgid "Automatically process the FPO queue via cron job; each run sends every wa
 msgstr ""
 
 #: tpl/fpo/settings.tpl.php:45
-#: tpl/fpo/summary.tpl.php:202
+#: tpl/fpo/summary.tpl.php:206
 msgid "WP Cron is not running"
 msgstr ""
 
@@ -4604,134 +4613,142 @@ msgstr ""
 msgid "FPO Settings tab"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:61
+#: tpl/fpo/summary.tpl.php:59
+msgid "Delete all FPO builds and the queue?"
+msgstr ""
+
+#: tpl/fpo/summary.tpl.php:59
+msgid "Clear FPO data"
+msgstr ""
+
+#: tpl/fpo/summary.tpl.php:64
 msgid "Pages optimized"
 msgstr ""
 
 #. translators: %d: number of page versions (desktop, mobile, next-gen)
-#: tpl/fpo/summary.tpl.php:62
+#: tpl/fpo/summary.tpl.php:65
 msgid "(%d version)"
 msgid_plural "(%d versions)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tpl/fpo/summary.tpl.php:65
+#: tpl/fpo/summary.tpl.php:68
 msgid "Page versions to rebuild after a design change"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:67
+#: tpl/fpo/summary.tpl.php:70
 msgid "Queue every page version whose design changed for a new FPO build now? Each build is a QUIC.cloud request."
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:67
+#: tpl/fpo/summary.tpl.php:70
 msgid "Rebuild now"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:68
+#: tpl/fpo/summary.tpl.php:71
 msgid "Each is also queued again on its next visit. Visitors get it without FPO until it is rebuilt."
 msgstr ""
 
 #. translators: %s: how long ago, e.g. "12m 5s ago"
-#: tpl/fpo/summary.tpl.php:79
+#: tpl/fpo/summary.tpl.php:82
 msgid "The last request to QUIC.cloud (%s) was refused or failed, and nothing was built. See the notice at the top of this screen or the debug log for the reason."
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:98
+#: tpl/fpo/summary.tpl.php:101
 msgid "Generated"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:99
+#: tpl/fpo/summary.tpl.php:102
 msgid "Rebuilt"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:100
+#: tpl/fpo/summary.tpl.php:103
 msgid "Synced (plugin)"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:101
+#: tpl/fpo/summary.tpl.php:104
 msgid "Synced (QC)"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:104
+#: tpl/fpo/summary.tpl.php:107
 msgid "first visit to this version of the page"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:105
+#: tpl/fpo/summary.tpl.php:108
 msgid "the previous build had missing files"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:106
+#: tpl/fpo/summary.tpl.php:109
 msgid "Nonces could not be refreshed"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:107
+#: tpl/fpo/summary.tpl.php:110
 msgid "requested with Rebuild now"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:108
+#: tpl/fpo/summary.tpl.php:111
 msgid "the page changed and the change could not be synced"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:109
+#: tpl/fpo/summary.tpl.php:112
 msgid "a small change carried into the build by QUIC.cloud"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:110
+#: tpl/fpo/summary.tpl.php:113
 msgid "QUIC.cloud could not sync the change"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:111
+#: tpl/fpo/summary.tpl.php:114
 msgid "the text changed and the plugin updated the build"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:114
+#: tpl/fpo/summary.tpl.php:117
 msgid "Queued: QUIC.cloud decides between a small change and a full build"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:115
+#: tpl/fpo/summary.tpl.php:118
 msgid "Design changed: full build queued"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:120
+#: tpl/fpo/summary.tpl.php:123
 msgid "Optimized pages"
 msgstr ""
 
 #. translators: %s: time since, e.g. "5 mins"
-#: tpl/fpo/summary.tpl.php:129
+#: tpl/fpo/summary.tpl.php:132
 msgid "%s ago"
 msgstr ""
 
 #. translators: %s: a time span, e.g. "5 hours"
-#: tpl/fpo/summary.tpl.php:134
+#: tpl/fpo/summary.tpl.php:137
 msgid "Paused: the page keeps changing. Next check in %s."
 msgstr ""
 
 #. translators: %s: why the build was made
-#: tpl/fpo/summary.tpl.php:141
+#: tpl/fpo/summary.tpl.php:144
 msgid "Reason: %s"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:154
+#: tpl/fpo/summary.tpl.php:157
 #: tpl/page_optm/settings_css.tpl.php:117
 #: tpl/page_optm/settings_css.tpl.php:258
 #: tpl/page_optm/settings_vpi.tpl.php:65
 msgid "URL list in %s queue waiting for cron"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:155
+#: tpl/fpo/summary.tpl.php:158
 msgid "Remove all pages from the FPO queue?"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:155
+#: tpl/fpo/summary.tpl.php:158
 #: tpl/page_optm/settings_css.tpl.php:118
 #: tpl/page_optm/settings_css.tpl.php:259
-#: tpl/page_optm/settings_media.tpl.php:201
+#: tpl/page_optm/settings_media.tpl.php:194
 #: tpl/page_optm/settings_vpi.tpl.php:66
 msgid "Clear"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:177
-#: tpl/fpo/summary.tpl.php:179
+#: tpl/fpo/summary.tpl.php:181
+#: tpl/fpo/summary.tpl.php:183
 #: tpl/page_optm/settings_css.tpl.php:159
 #: tpl/page_optm/settings_css.tpl.php:164
 #: tpl/page_optm/settings_css.tpl.php:300
@@ -4741,7 +4758,7 @@ msgstr ""
 msgid "Run %s Queue Manually"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:177
+#: tpl/fpo/summary.tpl.php:181
 #: tpl/img_optm/summary.tpl.php:77
 #: tpl/page_optm/settings_css.tpl.php:160
 #: tpl/page_optm/settings_css.tpl.php:301
@@ -4749,47 +4766,47 @@ msgstr ""
 msgid "Available after %d second(s)"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:191
+#: tpl/fpo/summary.tpl.php:195
 msgid "FPO Status"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:204
+#: tpl/fpo/summary.tpl.php:208
 msgid "Run Cron now"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:208
+#: tpl/fpo/summary.tpl.php:212
 msgid "Queued URLs"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:209
+#: tpl/fpo/summary.tpl.php:213
 #: tpl/img_optm/summary.tpl.php:302
 msgid "Images optimized by FPO"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:214
+#: tpl/fpo/summary.tpl.php:218
 msgid "Last Request Cost"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:217
+#: tpl/fpo/summary.tpl.php:221
 msgid "Cloud Server"
 msgstr ""
 
-#: tpl/fpo/summary.tpl.php:223
+#: tpl/fpo/summary.tpl.php:227
 msgid "FPO can make mistakes"
 msgstr ""
 
 #. translators: 1: link to the support forum, 2: link to submit a ticket
-#: tpl/fpo/summary.tpl.php:224
+#: tpl/fpo/summary.tpl.php:228
 msgid "Please test each page after FPO runs on it. If you find errors, contact us on the %1$s or %2$s."
 msgstr ""
 
 #. translators: 1: link to the support forum, 2: link to submit a ticket
-#: tpl/fpo/summary.tpl.php:224
+#: tpl/fpo/summary.tpl.php:228
 msgid "support forum"
 msgstr ""
 
 #. translators: 1: link to the support forum, 2: link to submit a ticket
-#: tpl/fpo/summary.tpl.php:224
+#: tpl/fpo/summary.tpl.php:228
 msgid "submit a ticket"
 msgstr ""
 
@@ -4993,13 +5010,13 @@ msgstr ""
 #: tpl/general/settings.tpl.php:77
 #: tpl/general/settings.tpl.php:84
 #: tpl/general/settings.tpl.php:101
-#: tpl/page_optm/settings_media.tpl.php:253
+#: tpl/page_optm/settings_media.tpl.php:246
 #: tpl/page_optm/settings_vpi.tpl.php:44
 msgid "Notice"
 msgstr ""
 
 #: tpl/general/settings.tpl.php:70
-#: tpl/page_optm/settings_media.tpl.php:253
+#: tpl/page_optm/settings_media.tpl.php:246
 #: tpl/page_optm/settings_vpi.tpl.php:44
 msgid "%s must be turned ON for this setting to work."
 msgstr ""
@@ -5133,7 +5150,7 @@ msgstr ""
 
 #: tpl/img_optm/settings.tpl.php:65
 #: tpl/img_optm/summary.tpl.php:244
-#: tpl/page_optm/settings_media.tpl.php:308
+#: tpl/page_optm/settings_media.tpl.php:301
 msgid "This is irreversible."
 msgstr ""
 
@@ -5588,7 +5605,7 @@ msgstr ""
 
 #: tpl/page_optm/settings_css.tpl.php:102
 #: tpl/page_optm/settings_css.tpl.php:243
-#: tpl/page_optm/settings_media.tpl.php:188
+#: tpl/page_optm/settings_media.tpl.php:181
 #: tpl/page_optm/settings_vpi.tpl.php:53
 msgid "Last generated"
 msgstr ""
@@ -5787,7 +5804,7 @@ msgid "Avatar list in queue waiting for update"
 msgstr ""
 
 #: tpl/page_optm/settings_localization.tpl.php:82
-#: tpl/page_optm/settings_media.tpl.php:218
+#: tpl/page_optm/settings_media.tpl.php:211
 msgid "Run Queue Manually"
 msgstr ""
 
@@ -5816,7 +5833,7 @@ msgid "Comments are supported. Start a line with a %s to turn it into a comment 
 msgstr ""
 
 #: tpl/page_optm/settings_localization.tpl.php:147
-#: tpl/toolbox/beta_test.tpl.php:60
+#: tpl/toolbox/beta_test.tpl.php:61
 msgid "Example"
 msgstr ""
 
@@ -5829,135 +5846,123 @@ msgid "Load images only when they enter the viewport."
 msgstr ""
 
 #: tpl/page_optm/settings_media.tpl.php:41
-#: tpl/page_optm/settings_media.tpl.php:235
+#: tpl/page_optm/settings_media.tpl.php:228
 msgid "This can improve page loading time by reducing initial HTTP requests."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:45
-msgid "Adding Style to Your Lazy-Loaded Images"
-msgstr ""
-
-#: tpl/page_optm/settings_media.tpl.php:59
+#: tpl/page_optm/settings_media.tpl.php:54
 msgid "Specify a base64 image to be used as a simple placeholder while images finish loading."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:60
+#: tpl/page_optm/settings_media.tpl.php:55
 msgid "This can be predefined in %2$s as well using constant %1$s, with this setting taking priority."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:61
-msgid "By default a gray image placeholder %s will be used."
-msgstr ""
-
-#: tpl/page_optm/settings_media.tpl.php:62
-msgid "For example, %s can be used for a transparent placeholder."
-msgstr ""
-
-#: tpl/page_optm/settings_media.tpl.php:76
+#: tpl/page_optm/settings_media.tpl.php:69
 msgid "Responsive image placeholders can help to reduce layout reshuffle when images are loaded."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:77
+#: tpl/page_optm/settings_media.tpl.php:70
 msgid "This will generate the placeholder with same dimensions as the image if it has the width and height attributes."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:90
+#: tpl/page_optm/settings_media.tpl.php:83
 msgid "Specify an SVG to be used as a placeholder when generating locally."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:91
+#: tpl/page_optm/settings_media.tpl.php:84
 msgid "It will be converted to a base64 SVG placeholder on-the-fly."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:92
+#: tpl/page_optm/settings_media.tpl.php:85
 msgid "Variables %s will be replaced with the corresponding image properties."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:93
+#: tpl/page_optm/settings_media.tpl.php:86
 msgid "Variables %s will be replaced with the configured background color."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:107
+#: tpl/page_optm/settings_media.tpl.php:100
 msgid "Specify the responsive placeholder SVG color."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:122
+#: tpl/page_optm/settings_media.tpl.php:115
 msgid "Use QUIC.cloud LQIP (Low Quality Image Placeholder) generator service for responsive image previews while loading."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:123
+#: tpl/page_optm/settings_media.tpl.php:116
 msgid "Keep this off to use plain color placeholders."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:137
+#: tpl/page_optm/settings_media.tpl.php:130
 msgid "Specify the quality when generating LQIP."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:138
+#: tpl/page_optm/settings_media.tpl.php:131
 msgid "Larger number will generate higher resolution quality placeholder, but will result in larger files which will increase page size and consume more points."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:141
+#: tpl/page_optm/settings_media.tpl.php:134
 msgid "Changes to this setting do not apply to already-generated LQIPs. To regenerate existing LQIPs, please %s first from the admin bar menu."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:154
+#: tpl/page_optm/settings_media.tpl.php:147
 msgid "pixels"
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:156
+#: tpl/page_optm/settings_media.tpl.php:149
 msgid "LQIP requests will not be sent for images where both width and height are smaller than these dimensions."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:172
+#: tpl/page_optm/settings_media.tpl.php:165
 msgid "Automatically generate LQIP in the background via a cron-based queue."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:175
+#: tpl/page_optm/settings_media.tpl.php:168
 msgid "If set to %1$s, before the placeholder is localized, the %2$s configuration will be used."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:180
+#: tpl/page_optm/settings_media.tpl.php:173
 msgid "If set to %s this is done in the foreground, which may slow down page load."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:200
+#: tpl/page_optm/settings_media.tpl.php:193
 msgid "Size list in queue waiting for cron"
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:234
+#: tpl/page_optm/settings_media.tpl.php:227
 msgid "Load iframes only when they enter the viewport."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:248
+#: tpl/page_optm/settings_media.tpl.php:241
 msgid "Set an explicit width and height on image elements to reduce layout shifts and improve CLS (a Core Web Vitals metric)."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:259
+#: tpl/page_optm/settings_media.tpl.php:252
 msgid "Only local images are measured when %2$s is ON or %3$s applies. Use %1$s to also measure remote images, which lets this site request the image URLs found in your pages."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:274
+#: tpl/page_optm/settings_media.tpl.php:267
 msgid "The image compression quality setting of WordPress out of 100."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:289
+#: tpl/page_optm/settings_media.tpl.php:282
 msgid "Automatically replace large images with scaled versions."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:290
+#: tpl/page_optm/settings_media.tpl.php:283
 msgid "Scaled size threshold"
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:296
+#: tpl/page_optm/settings_media.tpl.php:289
 msgid "Filter %s available to change threshold."
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:313
+#: tpl/page_optm/settings_media.tpl.php:306
 msgid "This will replace all original large images with their scaled versions. This is irreversible. Continue?"
 msgstr ""
 
-#: tpl/page_optm/settings_media.tpl.php:315
+#: tpl/page_optm/settings_media.tpl.php:308
 msgid "Rescale Existing Images"
 msgstr ""
 
@@ -6323,52 +6328,52 @@ msgstr ""
 msgid "Restore Settings"
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:45
+#: tpl/toolbox/beta_test.tpl.php:46
 msgid "Try GitHub Version"
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:52
+#: tpl/toolbox/beta_test.tpl.php:53
 msgid "LiteSpeed Cache is disabled. This functionality will not work."
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:57
+#: tpl/toolbox/beta_test.tpl.php:58
 msgid "Use this section to switch plugin versions. To beta test a GitHub commit, enter the commit URL in the field below."
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:66
+#: tpl/toolbox/beta_test.tpl.php:67
 msgid "Use latest GitHub Dev commit"
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:70
+#: tpl/toolbox/beta_test.tpl.php:71
 msgid "Use latest GitHub Master commit"
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:74
-#: tpl/toolbox/beta_test.tpl.php:90
+#: tpl/toolbox/beta_test.tpl.php:75
+#: tpl/toolbox/beta_test.tpl.php:91
 msgid "Use latest WordPress release version"
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:74
+#: tpl/toolbox/beta_test.tpl.php:75
 msgid "OR"
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:82
+#: tpl/toolbox/beta_test.tpl.php:83
 msgid "Downgrade not recommended. May cause fatal error due to refactored code."
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:87
+#: tpl/toolbox/beta_test.tpl.php:88
 msgid "Press the %s button to use the most recent GitHub commit. Master is for release candidate & Dev is for experimental testing."
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:87
+#: tpl/toolbox/beta_test.tpl.php:88
 msgid "Use latest GitHub Dev/Master commit"
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:90
+#: tpl/toolbox/beta_test.tpl.php:91
 msgid "Press the %s button to stop beta testing and go back to the current release from the WordPress Plugin Directory."
 msgstr ""
 
-#: tpl/toolbox/beta_test.tpl.php:94
+#: tpl/toolbox/beta_test.tpl.php:95
 msgid "In order to avoid an upgrade error, you must be using %1$s or later before you can upgrade to %2$s versions."
 msgstr ""
 
